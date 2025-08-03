@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Google Classroom</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="https://ssl.gstatic.com/classroom/favicon.png" />
+  <style>
+    #key-capture-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9999;
+      background: transparent;
+      pointer-events: none;
+    }
+    #hidden-browser {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="fake-ui">
+    <img src="https://www.gstatic.com/classroom/logo_square_48.svg" class="logo" alt="Google Classroom Logo" />
+    <h1>Classroom</h1>
+    <p>Loading assignments...</p>
+  </div>
+
+  <div id="key-capture-layer" tabindex="0"></div>
+
+  <iframe id="hidden-browser" src="file:///Users/connieemery/Downloads/Eaglercraft_1.12_Offline_en_US.html"></iframe>
+
+  <script>
+    const fakeUI = document.getElementById("fake-ui");
+    const iframe = document.getElementById("hidden-browser");
+
+    let visible = false;
+
+    function toggleIframe() {
+      visible = !visible;
+      fakeUI.style.display = visible ? "none" : "block";
+      iframe.style.display = visible ? "block" : "none";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey && e.key === "\\") || e.key === "Escape") {
+        toggleIframe();
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      window.focus();
+    });
+  </script>
+</body>
+</html>
